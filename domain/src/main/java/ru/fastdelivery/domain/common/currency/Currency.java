@@ -1,14 +1,13 @@
 package ru.fastdelivery.domain.common.currency;
 
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.Value;
-
 /**
  * Валюта для стоимости
  */
-@Value
-@AllArgsConstructor(access = AccessLevel.PACKAGE)
-public class Currency {
-    String code;
+public record Currency(String code) {
+
+    public Currency {
+        if (code == null || code.isBlank()) {
+            throw new IllegalArgumentException("Currency code cannot be null or blank");
+        }
+    }
 }

@@ -10,8 +10,18 @@ import java.math.BigDecimal;
  */
 public record Price(
         BigDecimal amount,
-        Currency currency) {
+        Currency currency
+) {
+
     public Price {
+        if (amount == null) {
+            throw new IllegalArgumentException("Price amount cannot be null");
+        }
+
+        if (currency == null) {
+            throw new IllegalArgumentException("Currency cannot be null");
+        }
+
         if (isLessThanZero(amount)) {
             throw new IllegalArgumentException("Price Amount cannot be below Zero!");
         }
@@ -21,14 +31,16 @@ public record Price(
         return BigDecimal.ZERO.compareTo(price) > 0;
     }
 
-    public Price multiply(BigDecimal amount) {
-        return new Price(this.amount.multiply(amount), this.currency);
+    public Price multiply(BigDecimal multiplier) {
+        return new Price(this.amount.multiply(multiplier), this.currency);
     }
 
     public Price max(Price price) {
-        if (!currency.equals(price.currency)) {
+
+        if (!currency.equals(price.currency())) {
             throw new IllegalArgumentException("Cannot compare Prices in difference Currency!");
         }
-        return new Price(this.amount.max(price.amount), this.currency);
+
+        return new Price(this.amount.max(price.amount()), this.currency);
     }
 }

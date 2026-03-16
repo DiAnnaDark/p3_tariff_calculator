@@ -9,15 +9,17 @@ public record CalculatePackagesResponse(
         BigDecimal minimalPrice,
         String currencyCode
 ) {
-    public CalculatePackagesResponse(Price totalPrice, Price minimalPrice) {
-        this(totalPrice.amount(), minimalPrice.amount(), totalPrice.currency().getCode());
 
-        if (currencyIsNotEqual(totalPrice, minimalPrice)) {
+    public CalculatePackagesResponse(Price totalPrice, Price minimalPrice) {
+
+        this(
+                totalPrice.amount(),
+                minimalPrice.amount(),
+                totalPrice.currency().code()
+        );
+
+        if (!totalPrice.currency().equals(minimalPrice.currency())) {
             throw new IllegalArgumentException("Currency codes must be the same");
         }
-    }
-
-    private static boolean currencyIsNotEqual(Price priceLeft, Price priceRight) {
-        return !priceLeft.currency().equals(priceRight.currency());
     }
 }

@@ -17,6 +17,7 @@ class CalculatePackagesResponseTest {
     @Test
     @DisplayName("Если валюты разные -> ошибка создания объекта")
     void whenCurrenciesAreNotEqual_thenException() {
+
         var calculatedPrice = new Price(new BigDecimal(100), new CurrencyFactory(code -> true).create("USD"));
         var minimalPrice = new Price(new BigDecimal(5), new CurrencyFactory(code -> true).create("RUB"));
 
@@ -27,12 +28,17 @@ class CalculatePackagesResponseTest {
     @Test
     @DisplayName("Если валюты одинаковые -> объект создан")
     void whenCurrenciesAreEqual_thenObjectCreated() {
+
         var usd = new CurrencyFactory(code -> true).create("USD");
+
         var calculatedPrice = new Price(new BigDecimal(100), usd);
         var minimalPrice = new Price(new BigDecimal(5), usd);
 
         var expected = new CalculatePackagesResponse(
-                new BigDecimal(100), new BigDecimal(5), usd.getCode());
+                new BigDecimal(100),
+                new BigDecimal(5),
+                usd.code()
+        );
 
         var actual = new CalculatePackagesResponse(calculatedPrice, minimalPrice);
 
@@ -40,5 +46,4 @@ class CalculatePackagesResponseTest {
                 .withComparatorForType(BigDecimalComparator.BIG_DECIMAL_COMPARATOR, BigDecimal.class)
                 .isEqualTo(expected);
     }
-
 }

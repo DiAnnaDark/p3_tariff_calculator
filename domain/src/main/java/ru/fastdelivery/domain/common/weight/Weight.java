@@ -3,6 +3,7 @@ package ru.fastdelivery.domain.common.weight;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.RoundingMode;
+import java.util.Objects;
 
 /**
  * Общий класс веса
@@ -12,6 +13,10 @@ import java.math.RoundingMode;
 public record Weight(BigInteger weightGrams) implements Comparable<Weight> {
 
     public Weight {
+        if (weightGrams == null) {
+            throw new IllegalArgumentException("Weight cannot be null");
+        }
+
         if (isLessThanZero(weightGrams)) {
             throw new IllegalArgumentException("Weight cannot be below Zero!");
         }
@@ -31,25 +36,27 @@ public record Weight(BigInteger weightGrams) implements Comparable<Weight> {
     }
 
     public Weight add(Weight additionalWeight) {
-        return new Weight(this.weightGrams.add(additionalWeight.weightGrams));
+        return new Weight(this.weightGrams.add(additionalWeight.weightGrams()));
     }
 
     @Override
     public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        Weight weight = (Weight) o;
+        if (this == o) return true;
+        if (!(o instanceof Weight weight)) return false;
         return weightGrams.compareTo(weight.weightGrams) == 0;
     }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(weightGrams);
+    }
 
     @Override
     public int compareTo(Weight w) {
-        return w.weightGrams().compareTo(weightGrams());
+        return w.weightGrams().compareTo(this.weightGrams);
     }
 
     public boolean greaterThan(Weight w) {
-        return weightGrams().compareTo(w.weightGrams()) > 0;
+        return weightGrams.compareTo(w.weightGrams()) > 0;
     }
 }

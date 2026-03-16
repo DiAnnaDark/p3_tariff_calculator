@@ -12,6 +12,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 @ConfigurationPropertiesScan(value = { "ru.fastdelivery.properties" })
 @EnableConfigurationProperties
 public class Main {
+
     public static void main(String[] args) {
         SpringApplication.run(Main.class, args);
     }

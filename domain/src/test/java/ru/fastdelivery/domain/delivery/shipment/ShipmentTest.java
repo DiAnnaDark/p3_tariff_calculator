@@ -17,8 +17,19 @@ class ShipmentTest {
         var weight1 = new Weight(BigInteger.TEN);
         var weight2 = new Weight(BigInteger.ONE);
 
-        var packages = List.of(new Pack(weight1), new Pack(weight2));
-        var shipment = new Shipment(packages, new CurrencyFactory(code -> true).create("RUB"));
+        var packages = List.of(
+                new Pack(weight1, 100, 100, 100),
+                new Pack(weight2, 100, 100, 100)
+        );
+
+        var shipment = new Shipment(
+                packages,
+                new CurrencyFactory(code -> true).create("RUB"),
+                55.0,
+                60.0,
+                56.0,
+                61.0
+        );
 
         var massOfShipment = shipment.weightAllPackages();
 

@@ -8,14 +8,24 @@ import java.util.List;
 
 @Schema(description = "Данные для расчета стоимости доставки")
 public record CalculatePackagesRequest(
-        @Schema(description = "Список упаковок отправления",
-                example = "[{\"weight\": 4056.45}]")
+        @Schema(
+                description = "Список упаковок отправления",
+                example = "[{\"weight\":4564,\"length\":345,\"width\":589,\"height\":234}]"
+        )
         @NotNull
         @NotEmpty
         List<CargoPackage> packages,
 
         @Schema(description = "Трехбуквенный код валюты", example = "RUB")
         @NotNull
-        String currencyCode
+        String currencyCode,
+
+        @Schema(description = "Пункт назначения")
+        @NotNull
+        LocationPoint destination,
+
+        @Schema(description = "Пункт отправления")
+        @NotNull
+        LocationPoint departure
 ) {
 }
